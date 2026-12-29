@@ -10,10 +10,10 @@
  *  THE SOFTWARE.
  * 
  */
-package com.aeongames.edi.utils.visual.pojouilink;
-
+package com.aeongames.edi.utils.visual.link.ext;
 import com.aeongames.edi.utils.pojo.ListenableProperty;
 import com.aeongames.edi.utils.visual.Panels.ImagePanel;
+import com.aeongames.edi.utils.visual.link.BaseBiDirectionalBind;
 import java.awt.image.BufferedImage;
 
 import javax.swing.JLabel;

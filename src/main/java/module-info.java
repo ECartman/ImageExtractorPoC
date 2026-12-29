@@ -22,5 +22,6 @@ module com.aeongames.imgext {
     requires transitive java.logging;
     requires transitive java.management;
     requires transitive com.aeongames.edi.utils;
+    requires transitive com.aeongames.edi.utils.pojo;
     exports com.aeongames.imgext.app;
 }

@@ -91,6 +91,11 @@
         <dependency>
             <groupId>com.aeongames.edi.utils</groupId>
             <artifactId>AeonEdUtils</artifactId>
+            <version>1.8</version>
+        </dependency> 
+        <dependency>
+            <groupId>com.aeongames.edi.utils.pojo</groupId>
+            <artifactId>AeonPojoBindLib</artifactId>
             <version>1.2-SNAPSHOT</version>
         </dependency>  
         <dependency>
