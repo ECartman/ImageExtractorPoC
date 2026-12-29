@@ -117,7 +117,7 @@ public class ErrorGlassPane extends javax.swing.JPanel {
 
         LbErrorTittle.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         LbErrorTittle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        LbErrorTittle.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/stegsolveplus/ui/reporterr.png"))); // NOI18N
+        LbErrorTittle.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/imgext/app/resource/reporterr.png"))); // NOI18N
         LbErrorTittle.setText("Error");
         LbErrorTittle.setToolTipText("Error on Execution");
         if(errdata!=null&&errdata.getErrorTittle()!=null){
@@ -136,7 +136,7 @@ public class ErrorGlassPane extends javax.swing.JPanel {
             }
         });
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/stegsolveplus/ui/error.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/imgext/app/resource/error.png"))); // NOI18N
 
         jPanel5.setOpaque(false);
         jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -145,7 +145,7 @@ public class ErrorGlassPane extends javax.swing.JPanel {
             }
         });
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/stegsolveplus/ui/rightarrow.png"))); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/aeongames/imgext/app/resource/rightarrow.png"))); // NOI18N
         jLabel1.setText("Click Here To Show Error Stack");
         jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
