@@ -166,7 +166,8 @@ public final class ProgressObject {
     }
 
     public JLabelComponentBind bindLabel(PropertyPojo<String> pojo, JLabel label) {
-        var lbind = new JLabelComponentBind(label, pojo);
+        //keep the initial text of the label. for example "Ready"
+        var lbind = new JLabelComponentBind(label, pojo, BindSync.SYNC_FROM_UI);
         Bindings.add(lbind);
         return lbind;
     }
