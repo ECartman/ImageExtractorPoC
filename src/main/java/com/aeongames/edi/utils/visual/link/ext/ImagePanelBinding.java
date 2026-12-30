@@ -31,14 +31,14 @@ public class ImagePanelBinding extends BaseBiDirectionalBind<BufferedImage, Imag
      */
     public ImagePanelBinding(ImagePanel component, ListenableProperty<BufferedImage> pojo) {
         super(component, pojo);        
-        BindUIListener();
+        bindUIListener();
     }
 
     /**
      * {@inheritDoc }
      */
     @Override
-    protected final void BindUIListener() {
+    protected final void bindUIListener() {
        //we cannot use the property change listener as it will not work with this panel.
     }
 
@@ -46,7 +46,7 @@ public class ImagePanelBinding extends BaseBiDirectionalBind<BufferedImage, Imag
      * {@inheritDoc }
      */
     @Override
-    public final void UnboundUIListener() {
+    public final void unbindUIListener() {
         //not needed 
     }
 
