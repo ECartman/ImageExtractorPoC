@@ -1,13 +1,9 @@
 /* 
- *  Copyright © 2025 Eduardo Vindas Cordoba. All rights reserved.
+ *  Copyright © 2025 Eduardo Vindas Cordoba.
  *  
- *  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- *  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- *  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- *  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- *  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- *  THE SOFTWARE.
+ *  This Source Code Form is subject to the terms of the Mozilla Public
+ *  License, v. 2.0. If a copy of the MPL was not distributed with this
+ *  file, You can obtain one at https://mozilla.org/MPL/2.0/.
  * 
  */
 package com.aeongames.imgext.components;
@@ -20,16 +16,16 @@ import com.aeongames.edi.utils.pojo.PathPropertyPojo;
 import com.aeongames.edi.utils.pojo.PropertyChangeListener;
 import com.aeongames.edi.utils.pojo.PropertyPojo;
 import com.aeongames.edi.utils.visual.Panels.ImagePanel;
-import com.aeongames.edi.utils.visual.pojouilink.BaseBinder;
-import com.aeongames.edi.utils.visual.pojouilink.BaseBinder.BindSync;
-import com.aeongames.edi.utils.visual.pojouilink.ImagePanelBinding;
-import com.aeongames.edi.utils.visual.pojouilink.JLabelComponentBind;
-import com.aeongames.edi.utils.visual.pojouilink.JSpinnerComponentBind;
-import com.aeongames.edi.utils.visual.pojouilink.JtextComponentAppendUpdateBind;
-import com.aeongames.edi.utils.visual.pojouilink.JtextPathBind;
-import com.aeongames.edi.utils.visual.pojouilink.MCBoolCompEnableBind;
-import com.aeongames.edi.utils.visual.pojouilink.MCBoolEditableBind;
-import com.aeongames.edi.utils.visual.pojouilink.MCBoolProbarIndeterminate;
+import com.aeongames.edi.utils.visual.link.BaseBinder;
+import com.aeongames.edi.utils.visual.link.BaseBinder.BindSync;
+import com.aeongames.edi.utils.visual.link.ext.ImagePanelBinding;
+import com.aeongames.edi.utils.visual.link.JLabelComponentBind;
+import com.aeongames.edi.utils.visual.link.JSpinnerComponentBind;
+import com.aeongames.edi.utils.visual.link.JtextComponentAppendUpdateBind;
+import com.aeongames.edi.utils.visual.link.JtextPathBind;
+import com.aeongames.edi.utils.visual.link.MCBoolCompEnableBind;
+import com.aeongames.edi.utils.visual.link.MCBoolEditableBind;
+import com.aeongames.edi.utils.visual.link.MCBoolProbarIndeterminate;
 import java.awt.image.BufferedImage;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -166,7 +162,8 @@ public final class ProgressObject {
     }
 
     public JLabelComponentBind bindLabel(PropertyPojo<String> pojo, JLabel label) {
-        var lbind = new JLabelComponentBind(label, pojo);
+        //keep the initial text of the label. for example "Ready"
+        var lbind = new JLabelComponentBind(label, pojo, BindSync.SYNC_FROM_UI);
         Bindings.add(lbind);
         return lbind;
     }

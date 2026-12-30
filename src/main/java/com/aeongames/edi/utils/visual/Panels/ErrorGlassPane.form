@@ -164,7 +164,7 @@
                         </Property>
                         <Property name="horizontalAlignment" type="int" value="0"/>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/com/aeongames/stegsolveplus/ui/reporterr.png"/>
+                          <Image iconType="3" name="/com/aeongames/imgext/app/resource/reporterr.png"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Error"/>
                         <Property name="toolTipText" type="java.lang.String" value="Error on Execution"/>
@@ -185,7 +185,7 @@
                     <Component class="javax.swing.JLabel" name="jLabel2">
                       <Properties>
                         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                          <Image iconType="3" name="/com/aeongames/stegsolveplus/ui/error.png"/>
+                          <Image iconType="3" name="/com/aeongames/imgext/app/resource/error.png"/>
                         </Property>
                       </Properties>
                     </Component>
@@ -217,7 +217,7 @@
                         <Component class="javax.swing.JLabel" name="jLabel1">
                           <Properties>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                              <Image iconType="3" name="/com/aeongames/stegsolveplus/ui/rightarrow.png"/>
+                              <Image iconType="3" name="/com/aeongames/imgext/app/resource/rightarrow.png"/>
                             </Property>
                             <Property name="text" type="java.lang.String" value="Click Here To Show Error Stack"/>
                           </Properties>

@@ -25,3 +25,6 @@ hs_err_pid*
 replay_pid*
 /nbproject/
 target/
+
+# Personal settings saved by the program
+/props.xml

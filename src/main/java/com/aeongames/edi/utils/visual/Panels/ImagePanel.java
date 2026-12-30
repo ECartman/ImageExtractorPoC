@@ -1,13 +1,9 @@
 /*
- * Copyright © 2008-2012,2024 Eduardo Vindas. All rights reserved.
+ * Copyright © 2008-2012,2024 Eduardo Vindas.
  *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
- * THE SOFTWARE.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 package com.aeongames.edi.utils.visual.Panels;
 
@@ -39,7 +35,7 @@ public class ImagePanel extends javax.swing.JPanel {
      * the default image location we use on our Image panel when none is
      * provided.
      */
-    static final String DEF_LOGO = "/com/aeongames/imgext/app/resource/pexels-photo-7319068.jpeg";
+    static final String DEF_LOGO = "/com/aeongames/imgext/app/resource/background.png";
 
     private static Image DefaultImageLoaded;
     /**
