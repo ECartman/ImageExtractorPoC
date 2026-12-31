@@ -87,12 +87,7 @@
         </plugins>
     </build>
     
-    <dependencies>
-        <dependency>
-            <groupId>com.aeongames.edi.utils</groupId>
-            <artifactId>AeonEdUtils</artifactId>
-            <version>1.8</version>
-        </dependency> 
+    <dependencies> 
         <dependency>
             <groupId>com.aeongames.edi.utils.pojo</groupId>
             <artifactId>AeonPojoBindLib</artifactId>
@@ -115,6 +110,11 @@
             <artifactId>junit-jupiter-engine</artifactId>
             <version>5.10.3</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.aeongames.edi.utils</groupId>
+            <artifactId>AeonEdUtils</artifactId>
+            <version>1.11</version>
         </dependency>
     </dependencies>
     
