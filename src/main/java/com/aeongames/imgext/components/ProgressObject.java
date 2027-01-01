@@ -8,7 +8,8 @@
  */
 package com.aeongames.imgext.components;
 
-import com.aeongames.edi.utils.file.Properties_File;
+import com.aeongames.edi.utils.error.LoggingHelper;
+import com.aeongames.edi.utils.file.PropertiesHelper;
 import com.aeongames.edi.utils.pojo.BooleanPropertyPojo;
 import com.aeongames.edi.utils.pojo.IntegerPropertyPojo;
 import com.aeongames.edi.utils.pojo.ListenableProperty;
@@ -27,9 +28,14 @@ import com.aeongames.edi.utils.visual.link.MCBoolCompEnableBind;
 import com.aeongames.edi.utils.visual.link.MCBoolEditableBind;
 import com.aeongames.edi.utils.visual.link.MCBoolProbarIndeterminate;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.logging.Level;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JProgressBar;
@@ -43,7 +49,8 @@ import javax.swing.text.JTextComponent;
  */
 public final class ProgressObject {
 
-    private final Properties_File Props;
+    private static final Path SETTINGS_FILE = Path.of("props.xml");
+    private final PropertiesHelper Props;
     private final PropertyPojo<String> CurrentStatus = PropertyPojo.newStringPojo();
     private final PropertyPojo<String> ImageTypeString = PropertyPojo.newStringPojo();
     private final PropertyPojo<BufferedImage> ImageProperty = new PropertyPojo<>();
@@ -55,18 +62,41 @@ public final class ProgressObject {
 
     public ProgressObject() {
         Bindings = new ArrayList<>(10);
-        Props = new Properties_File(Path.of("props.xml"));
+        Props = loadSettings();
         SavingFilePath.setValue(Props.getProperty("folder"));
         SavingFilePath.addPropertyListener((source, newValue) -> {
             Props.setProperty("folder", newValue.toAbsolutePath().toString());
-            Props.SaveIfNeeded();
+            saveSettings();
         });
         CurrentFileNumber.addPropertyListener((var source, var newValue) -> {
             Props.setProperty("Page", newValue.toString());
-            Props.SaveIfNeeded();
+            saveSettings();
         });
     }
     
+    /**
+     * Reads the settings file. Without it, or if it cannot be read, the
+     * settings start empty.
+     */
+    private static PropertiesHelper loadSettings() {
+        if (Files.exists(SETTINGS_FILE)) {
+            try {
+                return new PropertiesHelper(SETTINGS_FILE, true);
+            } catch (IOException ex) {
+                LoggingHelper.getLogger(ProgressObject.class.getName()).log(Level.SEVERE, "The settings cannot be read", ex);
+            }
+        }
+        try {
+            return new PropertiesHelper(InputStream::nullInputStream, false);
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
+    }
+
+    private void saveSettings() {
+        Props.saveIfNeeded(SETTINGS_FILE, "Settings of ImageExtractor", true);
+    }
+
     public void updateFromSettings() {
         var folder = Props.getProperty("folder");
         var page = Props.getProperty("Page");
