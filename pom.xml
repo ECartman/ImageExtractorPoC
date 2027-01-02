@@ -46,7 +46,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
             </plugin>  
             <plugin>
-                <version>3.4.2</version>
+                <version>3.5.1</version>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <configuration>
